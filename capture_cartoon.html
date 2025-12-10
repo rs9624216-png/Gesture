@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% block title %}Capture Cartoon | Gesture Paint{% endblock %}
+{% block content %}
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(33,150,243,0.6)),
+                url('https://images.unsplash.com/photo-1499084732479-de2c02d45fc4?auto=format&fit=crop&w=1600&q=80')
+                center/cover no-repeat fixed;
+    margin: 0;
+    color: #fff;
+  }
+
+  /* Main section layout */
+  .cartoon-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 60px 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  /* Containers */
+  .video-container,
+  .result-container {
+    flex: 1 1 45%;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 500px;
+  }
+
+  /* Headings */
+  .video-container h3,
+  .result-container h3 {
+    color: #ffeb3b;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+  }
+
+  /* Webcam feed */
+  .video-feed,
+  .video-container img {
+    border-radius: 15px;
+    border: 3px solid #fff;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Buttons */
+  .action-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    background-color: #ffeb3b;
+    color: #000;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .action-btn:hover {
+    background-color: #ffc107;
+    transform: scale(1.05);
+  }
+
+  /* Result Image */
+  .result-img {
+    margin-top: 15px;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 15px;
+    border: 3px solid #fff;
+  }
+
+  /* Back Button */
+  .back-btn {
+    display: inline-block;
+    margin: 40px auto;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background-color: #4caf50;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+
+  .back-btn:hover {
+    background-color: #43a047;
+    transform: scale(1.05);
+  }
+
+  /* Responsive layout */
+  @media (max-width: 992px) {
+    .cartoon-section {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .video-container,
+    .result-container {
+      flex: 1 1 100%;
+      max-width: 700px;
+    }
+  }
+</style>
+
+<section class="cartoon-section">
+  <!-- Left container: Normal live webcam feed -->
+  <div class="video-container">
+    <h3>🎥 Live Camera Feed</h3>
+    <img src="{{ url_for('video_feed') }}" alt="Live Feed">
+
+    <!-- Click Image Button -->
+    <form action="{{ url_for('click_image') }}" method="POST">
+      <button type="submit" class="action-btn">📸 Click Image</button>
+    </form>
+  </div>
+
+  <!-- Right container: Funny Caricature Result -->
+  <div class="result-container">
+    <h3>🖼️ Funny Caricature Result</h3>
+    {% if caricature_path %}
+      <img src="{{ url_for('static', filename=caricature_path) }}" alt="Caricature Image" class="result-img">
+
+      <!-- Save Button -->
+      <form action="{{ url_for('save_caricature') }}" method="POST">
+        <button type="submit" class="action-btn">💾 Save Image</button>
+      </form>
+    {% else %}
+      <p>Your caricature will appear here after clicking the image.</p>
+    {% endif %}
+  </div>
+</section>
+
+<div style="text-align:center;">
+  <a href="{{ url_for('paint') }}" class="back-btn">⬅️ Back to Air Paint Studio</a>
+</div>
+
+{% endblock %}

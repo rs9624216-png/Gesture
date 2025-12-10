@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}🎭 Cartoon Portrait Studio{% endblock %}
+{% block content %}
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, rgba(74,144,226,0.8), rgba(155,89,182,0.8)),
+                url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80')
+                center/cover no-repeat fixed;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cartoon-section {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 60px 20px;
+  }
+
+  .container {
+    background: rgba(0,0,0,0.55);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    padding: 25px;
+    text-align: center;
+    flex: 1;
+    min-width: 340px;
+    max-width: 500px;
+  }
+
+  .container h2 {
+    color: #ffeb3b;
+    margin-bottom: 15px;
+  }
+
+  .container img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background-color: #ffeb3b;
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #ffd740;
+    transform: scale(1.05);
+  }
+
+  .back-link {
+    display: block;
+    text-align: center;
+    margin: 30px 0;
+    color: #ffeb3b;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<section class="cartoon-section">
+
+  <!-- LEFT: Live Webcam -->
+  <div class="container">
+    <h2>🎥 Live Webcam</h2>
+    <img src="{{ url_for('cartoon_video_feed') }}" alt="Webcam Stream">
+    <form method="POST" action="{{ url_for('capture_cartoon') }}">
+      <button type="submit">🎨 Make Cartoon</button>
+    </form>
+  </div>
+
+  <!-- RIGHT: Cartoon Output -->
+  <div class="container">
+    <h2>🎭 Cartoon Result</h2>
+    {% if img_path %}
+      <img src="{{ img_path }}" alt="Cartoon Portrait">
+    {% else %}
+      <p style="margin-top:40px;">📸 Capture a frame to see your cartoon here!</p>
+    {% endif %}
+  </div>
+
+</section>
+
+<a href="{{ url_for('paint') }}" class="back-link">⬅️ Back to Air Paint Studio</a>
+
+{% endblock %}

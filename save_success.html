@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="text-align:center; padding:50px;">
+  <h2>✅ Image Saved Successfully!</h2>
+  <img src="{{ url_for('static', filename=image_path.split('static/')[-1]) }}" alt="Saved Image"
+       style="border-radius:15px; max-width:80%; box-shadow:0 0 20px rgba(0,0,0,0.5); margin-top:20px;">
+  <p style="margin-top:20px;"><a href="{{ url_for('paint') }}" style="color:#ffeb3b;">⬅️ Back to Paint Studio</a></p>
+</div>
+{% endblock %}

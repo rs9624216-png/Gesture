@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+{% block title %}About | Gesture Paint{% endblock %}
+{% block content %}
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    background: 
+      linear-gradient(rgba(205, 120, 120, 0.6), rgba(208, 144, 144, 0.6)),
+      url('https://img.freepik.com/free-photo/abstract-colorful-flowing-paint-background_53876-104784.jpg') 
+      center/cover fixed no-repeat;
+    background-attachment: fixed;
+  }
+
+  /* --- Animated About Section --- */
+  .about {
+    text-align: center;
+    padding: 80px 10%;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    margin: 60px auto;
+    backdrop-filter: blur(10px);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff4b2b, #ff416c, #2575fc, #6a11cb);
+    background-size: 400% 400%;
+    animation: gradientMove 3s ease infinite; /* slower, visible transition */
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .about h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #fff; /* keep readable over animation */
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+  }
+
+  .about p {
+    font-size: 1.1rem;
+    color: #f0f0f0;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+
+  .features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    padding: 30px;
+    width: 300px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    box-shadow: 0 8px 20px rgba(85, 83, 83, 0.15);
+    backdrop-filter: blur(4px);
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+  }
+
+  .card h3 {
+    color: #2575fc;
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    color: #555;
+  }
+
+  /* --- Extra Section Styling --- */
+  .extra-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-around;
+    margin: 80px auto;
+    padding: 80px 10%;
+    border-radius: 35px;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .extra-section img {
+    width: 300px;
+    max-width: 90%;
+    border-radius: 20px;
+    z-index: 2;
+  }
+
+  .extra-text {
+    max-width: 500px;
+    text-align: left;
+    z-index: 2;
+  }
+
+  .extra-text h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #fff;
+  }
+
+  .extra-text p {
+    line-height: 1.6;
+    color: #e8e8e8;
+  }
+
+  /* --- Section Background Hues (transparent gradients) --- */
+  .bg1 { background: rgba(106, 17, 203, 0.75); }
+  .bg2 { background: rgba(255, 106, 0, 0.75); }
+  .bg3 { background: rgba(0, 176, 155, 0.75); }
+  .bg4 { background: rgba(255, 154, 158, 0.75); }
+
+  .bg5, .bg6, .bg7 {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-blend-mode: overlay;
+  }
+  .bg5 {
+    background-image: linear-gradient(rgba(248, 245, 245, 0.5), rgba(242, 242, 242, 0.5)),
+      url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1600&q=80');
+  }
+  .bg6 {
+    background-image: linear-gradient(rgba(240, 237, 237, 0.55), rgba(232, 223, 223, 0.55)),
+      url('https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=1600&q=80');
+  }
+  .bg7 {
+    background-image:
+      url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80');
+  }
+
+  @media (max-width: 768px) {
+    .extra-section {
+      flex-direction: column;
+      text-align: center;
+      padding: 60px 5%;
+    }
+    .extra-text {
+      text-align: center;
+      margin-top: 20px;
+    }
+  }
+</style>
+
+<!-- Main About Section -->
+<section class="about">
+  <h2>About This Project 💡</h2>
+  <p>
+    Gesture Paint in Air is an AI-powered project that blends computer vision with creativity.
+    It detects hand movements using OpenCV and turns them into colorful strokes — all in real-time.
+  </p>
+  <div class="features">
+    <div class="card">
+      <h3>🎯 Objective</h3>
+      <p>To develop an intuitive, hands-free digital painting tool using OpenCV.</p>
+    </div>
+    <div class="card">
+      <h3>🧠 Technology</h3>
+      <p>Flask, OpenCV, and Python for intelligent motion tracking and image rendering.</p>
+    </div>
+    <div class="card">
+      <h3>💻 Learning Outcome</h3>
+      <p>Understanding computer vision, data streaming, and real-time AI interaction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Section 1 -->
+<section class="extra-section bg1">
+  <img src="https://cdn-icons-png.flaticon.com/512/3208/3208679.png" alt="Innovation Icon">
+  <div class="extra-text">
+    <h3>🚀 Innovation Meets Creativity</h3>
+    <p>Gesture Paint redefines the boundary between art and technology. By using motion tracking and deep learning, it lets users draw in mid-air, making creativity accessible for everyone — no brush required.</p>
+  </div>
+</section>
+
+<!-- Section 2 -->
+<section class="extra-section bg2">
+  <div class="extra-text">
+    <h3>⚙️ How It Works</h3>
+    <p>Our system captures live hand gestures through a webcam using OpenCV. The movements are analyzed and converted into digital brush strokes rendered dynamically on the canvas — all powered by Flask’s smooth integration.</p>
+  </div>
+  <img src="https://cdn-icons-png.flaticon.com/512/1077/1077976.png" alt="How it works">
+</section>
+
+<!-- Section 3 -->
+<section class="extra-section bg3">
+  <img src="https://cdn-icons-png.flaticon.com/512/3534/3534063.png" alt="Real-time icon">
+  <div class="extra-text">
+    <h3>⚡ Real-Time Performance</h3>
+    <p>Every gesture you make is tracked instantly with high accuracy. The AI-based motion detection ensures there’s no lag, making your creative journey smooth and interactive — just like painting in real life.</p>
+  </div>
+</section>
+
+<!-- Section 4 -->
+<section class="extra-section bg4">
+  <div class="extra-text">
+    <h3>🌈 Empowering Every Creator</h3>
+    <p>Whether you’re a beginner or an artist, Gesture Paint gives you the tools to express ideas in new dimensions. The goal is simple — to inspire imagination through technology and make digital art fun and inclusive for all.</p>
+  </div>
+  <img src="https://cdn-icons-png.flaticon.com/512/3595/3595455.png" alt="Creative Illustration">
+</section>
+
+<!-- Section 5 -->
+<section class="extra-section bg5">
+  <img src="https://cdn-icons-png.flaticon.com/512/4712/4712103.png" alt="AI Vision">
+  <div class="extra-text">
+    <h3>🤖 AI Vision</h3>
+    <p>With deep learning models and OpenCV, Gesture Paint detects and tracks hand landmarks precisely — transforming every movement into digital art. This AI vision system ensures smooth accuracy and adaptability.</p>
+  </div>
+</section>
+
+<!-- Section 6 -->
+<section class="extra-section bg6">
+  <div class="extra-text">
+    <h3>🎨 Art Meets Technology</h3>
+    <p>Gesture Paint bridges the gap between artists and engineers. It's a creative playground where algorithms and art collaborate to push the limits of imagination and innovation.</p>
+  </div>
+  <img src="https://cdn-icons-png.flaticon.com/512/609/609361.png" alt="Art Tech Icon">
+</section>
+
+<!-- Section 7 -->
+<section class="extra-section bg7">
+  <img src="https://cdn-icons-png.flaticon.com/512/4140/4140045.png" alt="Future Vision">
+  <div class="extra-text">
+    <h3>🌐 The Future of Digital Art</h3>
+    <p>As AI and AR continue to evolve, Gesture Paint will grow into an immersive 3D art experience — empowering creators to bring their visions to life in virtual and augmented spaces.</p>
+  </div>
+</section>
+
+{% endblock %}

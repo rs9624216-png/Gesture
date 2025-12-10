@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="text-align:center; padding:50px;">
+  <h2>🎭 Your Cartoon Portrait</h2>
+
+  <!-- Live Webcam Stream -->
+  <div style="margin:20px auto;">
+    <h4>📸 Live Camera Preview</h4>
+    <img id="webcam" src="{{ url_for('cartoon_video_feed') }}" 
+         alt="Webcam Stream"
+         style="border-radius:15px; max-width:80%; box-shadow:0 0 15px rgba(0,0,0,0.3);">
+  </div>
+
+  <!-- Capture Portrait Button -->
+  <form action="{{ url_for('capture_cartoon') }}" method="post">
+    <button type="submit" 
+            style="background:#2196f3; color:white; border:none; padding:12px 24px; 
+                   font-size:16px; border-radius:8px; cursor:pointer; margin-top:20px;">
+      🎨 Capture Cartoon Portrait
+    </button>
+  </form>
+
+  <hr style="margin:40px auto; width:60%;">
+
+  <!-- Last Saved Image -->
+  {% if img_path %}
+  <div>
+    <h4>🖼️ Last Saved Portrait</h4>
+    <img src="{{ img_path }}" 
+         alt="Cartoon Portrait" 
+         style="border-radius:15px; max-width:80%; box-shadow:0 0 20px rgba(0,0,0,0.5);">
+  </div>
+  {% endif %}
+
+  <p style="margin-top:20px;">
+    <a href="{{ url_for('paint') }}" style="color:#ffeb3b;">⬅️ Back to Paint Studio</a>
+  </p>
+</div>
+<img id="webcam" src="{{ url_for('cartoon_video_feed') }}" 
+     alt="Webcam Stream"
+     style="border-radius:15px; max-width:80%; box-shadow:0 0 15px rgba(0,0,0,0.3);">
+
+{% endblock %}
